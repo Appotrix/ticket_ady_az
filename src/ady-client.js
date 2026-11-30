@@ -139,6 +139,11 @@ export class ADYClient {
       timeout: 60000
     
     });
+   
+    console.log("[ADY DEBUG] URL:", this.page.url());
+    console.log("[ADY DEBUG] TITLE:", await this.page.title());
+    console.log("[ADY DEBUG] BODY:", (await this.page.locator("body").innerText().catch(() => "")).slice(0, 1500));
+    
     await this.page.waitForFunction(() => window.grecaptcha && window.g_token, null, {
       timeout: this.readyTimeoutMs
     });
